@@ -1,0 +1,28 @@
+services:
+  # Backend API Service
+  - type: web
+    name: lost-found-api
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: "5001"
+
+  # Frontend Vite App Service
+  - type: web
+    name: lost-found-client
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: "https://lost-found-api.onrender.com" # You will need to update this after the backend deploys and you get its actual URL
+        # Or alternatively, on Render, backend URL will be accessible if you link them, 
+        # But wait, Render automatically generates URLs. You can find the deployed backend URL from the Render dashboard.

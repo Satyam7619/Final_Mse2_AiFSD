@@ -14,7 +14,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5001/api/register', formData);
+      await axios.post('/api/register', formData);
       navigate('/login');
     } catch (err) {
       setError(err.response?.data?.message || 'Duplicate email registration or invalid credentials');

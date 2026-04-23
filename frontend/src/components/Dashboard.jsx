@@ -24,7 +24,7 @@ const Dashboard = () => {
 
   const fetchItems = async () => {
     try {
-      const res = await axios.get('http://localhost:5001/api/items');
+      const res = await axios.get('/api/items');
       setItems(res.data);
     } catch (err) {
       console.error(err);
@@ -38,7 +38,7 @@ const Dashboard = () => {
       return;
     }
     try {
-      const res = await axios.get(`http://localhost:5001/api/items/search?name=${search}`);
+      const res = await axios.get(`/api/items/search?name=${search}`);
       setItems(res.data);
     } catch (err) {
       console.error(err);
@@ -54,11 +54,11 @@ const Dashboard = () => {
     setError('');
     try {
       if (editId) {
-        await axios.put(`http://localhost:5001/api/items/${editId}`, formData, {
+        await axios.put(`/api/items/${editId}`, formData, {
           headers: { Authorization: `Bearer ${token}` }
         });
       } else {
-        await axios.post('http://localhost:5001/api/items', formData, {
+        await axios.post('/api/items', formData, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }
@@ -95,7 +95,7 @@ const Dashboard = () => {
       return;
     }
     try {
-      await axios.delete(`http://localhost:5001/api/items/${id}`, {
+      await axios.delete(`/api/items/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchItems();
